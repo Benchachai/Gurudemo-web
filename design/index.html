@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guru IT Solution | บริการไอทีแบบครบวงจรสำหรับ SME</title>
+  <meta name="description" content="Guru IT Solution บริการดูแลระบบคอมพิวเตอร์และเครือข่ายแบบครบวงจร (One-Stop IT Service)" />
+  <link rel="icon" href="../public/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ไอคอน SVG ใช้ซ้ำด้วย <use href="#i-..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.4-.6L3 21l1.6-4.3A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H8a6 6 0 1 1 5.7-7.9A4.5 4.5 0 1 1 17.5 19z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
+    <symbol id="i-firewall" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M9 4v5M15 9v6M9 15v5"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h13l4 3-4 3H3z"/><path d="M7 13v4H4"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  </svg>
+
+  <!-- 1. แถบโปรโมชัน -->
+  <div class="promo" id="promo">
+    <a href="#packages">ทำสัญญาแพ็กเกจรายปี ลดทันที 10% <u>ดูแพ็กเกจ</u></a>
+    <button aria-label="ปิดแถบโปรโมชัน" onclick="this.parentElement.remove()"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+
+  <!-- 2. Header -->
+  <header class="header">
+    <div class="container header__bar">
+      <a href="#top" class="header__logo" aria-label="Guru IT Solution หน้าแรก"><img src="../public/images/logo.png" alt="Guru IT Solution" width="364" height="138" /></a>
+      <nav class="nav" aria-label="เมนูหลัก">
+        <a href="#services">บริการ</a><a href="#cloud">Cloud</a><a href="#rental">เช่าอุปกรณ์</a><a href="#packages">แพ็กเกจ</a><a href="#about">เกี่ยวกับเรา</a><a href="#contact">ติดต่อเรา</a>
+      </nav>
+      <div class="header__actions">
+        <a class="icon-btn" href="tel:021147328" aria-label="โทร 02 114 7328"><svg class="icon"><use href="#i-phone"/></svg></a>
+        <a class="icon-btn" href="https://line.me/ti/p/@guruitsupport" target="_blank" rel="noopener" aria-label="แชท LINE"><svg class="icon"><use href="#i-chat"/></svg></a>
+        <a class="btn btn--primary header__cta" href="#contact">แจ้งปัญหาไอที</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="เปิดเมนู"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="เมนูมือถือ">
+      <a href="#services">บริการ</a><a href="#cloud">Cloud</a><a href="#rental">เช่าอุปกรณ์</a><a href="#packages">แพ็กเกจ</a><a href="#about">เกี่ยวกับเรา</a><a href="#contact">ติดต่อเรา</a>
+      <a class="btn btn--primary btn--block" href="#contact">แจ้งปัญหาไอที</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 3. Hero carousel -->
+    <section class="hero" id="top" aria-roledescription="carousel" aria-label="ไฮไลต์บริการ">
+      <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 จาก 3">
+        <img src="../public/images/image5.jpg" alt="" />
+        <div class="container slide__body"><div class="slide__text">
+          <span class="slide__eyebrow">บริการซัพพอร์ตไอทีอันดับ 1</span>
+          <h1>บริการไอที<br />แบบครบวงจร</h1>
+          <p class="lead">ลดต้นทุนค่าใช้จ่ายจ้างไอทีประจำ ด้วยทีมผู้เชี่ยวชาญ One-Stop IT Service</p>
+          <div class="btn-row"><a class="btn btn--light" href="#packages">ขอใบเสนอราคา</a><a class="btn btn--outline-light" href="#services">ดูบริการทั้งหมด</a></div>
+        </div></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 จาก 3" aria-hidden="true">
+        <img src="../public/images/image1.jpg" alt="" />
+        <div class="container slide__body"><div class="slide__text">
+          <span class="slide__eyebrow">Cloud Solution</span>
+          <h2>ยกระดับองค์กร<br />ด้วยระบบคลาวด์</h2>
+          <p class="lead">ปลอดภัย ยืดหยุ่น และพร้อมสำรองข้อมูลทุกเวลา</p>
+          <div class="btn-row"><a class="btn btn--light" href="#contact">ปรึกษาฟรี</a><a class="btn btn--outline-light" href="#cloud">ดูรายละเอียด</a></div>
+        </div></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 จาก 3" aria-hidden="true">
+        <img src="../public/images/image4.jpg" alt="" />
+        <div class="container slide__body"><div class="slide__text">
+          <span class="slide__eyebrow">บริการให้เช่าอุปกรณ์</span>
+          <h2>อุปกรณ์ระดับ Enterprise</h2>
+          <p class="lead">Server, Firewall, Switch, CCTV เช่ารายเดือนหรือรายปี พร้อมติดตั้ง</p>
+          <div class="btn-row"><a class="btn btn--light" href="#contact">สอบถามราคาเช่า</a><a class="btn btn--outline-light" href="#rental">ดูอุปกรณ์</a></div>
+        </div></div>
+      </div>
+      <div class="hero__dots">
+        <button aria-label="ไปสไลด์ 1" aria-current="true"><span></span></button>
+        <button aria-label="ไปสไลด์ 2"><span></span></button>
+        <button aria-label="ไปสไลด์ 3"><span></span></button>
+      </div>
+    </section>
+
+    <!-- 4. บริการ (แท็บ) -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="heading">
+          <p class="eyebrow">ความเชี่ยวชาญของเรา</p>
+          <h2 class="title">บริการสนับสนุนด้านไอที</h2>
+          <p class="subtitle">ครอบคลุมทุกปัญหาไอทีในองค์กร เพื่อให้ธุรกิจและการทำงานของคุณดำเนินต่อไปได้อย่างราบรื่น</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="หมวดบริการ" id="tabs"></div>
+        <div class="showcase" role="tabpanel" id="panel">
+          <img class="showcase__img" id="panelImg" src="../public/images/image1.jpg" alt="" />
+          <div class="showcase__body">
+            <h3 id="panelTitle"></h3>
+            <p id="panelDesc"></p>
+            <ul class="checks" id="panelList"></ul>
+            <div class="btn-row"><a class="btn btn--primary" href="#contact">ปรึกษาทีมงาน</a><a class="btn btn--outline" href="#packages">ดูแพ็กเกจ</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Pain points -->
+    <section class="section section--gray">
+      <div class="container">
+        <div class="row-head">
+          <div class="heading heading--left">
+            <p class="eyebrow">ปัญหาที่พบบ่อย</p>
+            <h2 class="title">Pain Point ของ SME ในการจ้างพนักงาน IT ประจำ</h2>
+          </div>
+          <div class="arrows">
+            <button class="arrow" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="icon"><use href="#i-left"/></svg></button>
+            <button class="arrow" data-dir="1" aria-label="เลื่อนขวา"><svg class="icon"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <ul class="track" id="track">
+          <li><span class="num">01</span><h3>ต้นทุนบุคลากรสูง</h3><p>การจ้างพนักงาน IT ประจำ 1 คน มีค่าใช้จ่ายรวมที่สูง ไม่เพียงเฉพาะเงินเดือน แต่ยังรวมถึงประกันสังคม สวัสดิการ และโบนัสประจำปี</p></li>
+          <li><span class="num">02</span><h3>ขาดความเชี่ยวชาญแบบรอบด้าน</h3><p>พนักงาน IT เพียง 1 คน มักไม่สามารถเชี่ยวชาญได้ครบทุกด้าน เช่น Network, Server, Cloud Solution, Cyber Security, Firewall หรือ Wi-Fi System</p></li>
+          <li><span class="num">03</span><h3>ความเสี่ยงจากการเปลี่ยนงานบ่อย</h3><p>การลาออกของพนักงาน IT ส่งผลกระทบโดยตรงต่อความต่อเนื่องของระบบ และทำให้เกิดความเสี่ยงต่อข้อมูลและการดำเนินธุรกิจ</p></li>
+          <li><span class="num">04</span><h3>ขาดการวางแผนระยะยาว</h3><p>องค์กรมักแก้ปัญหาเฉพาะหน้า (Reactive) มากกว่าวางแผนเชิงป้องกัน (Proactive) เช่น ระบบสำรองข้อมูล หรือการป้องกันภัยไซเบอร์</p></li>
+          <li><span class="num">05</span><h3>ภาระงานไม่คุ้มค่าต้นทุน</h3><p>องค์กรที่มีคอมพิวเตอร์ไม่มาก (เช่น 10-20 เครื่อง) ปริมาณงาน IT อาจไม่เพียงพอต่อการจ้างพนักงานประจำแบบเต็มเวลา</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. ทำไมต้องเรา -->
+    <section class="section" id="about">
+      <div class="container split">
+        <div class="photo">
+          <img src="../public/images/image5.jpg" alt="ทีมช่าง Guru IT Solution กำลังซ่อมอุปกรณ์" />
+          <div class="stats">
+            <div><b>20+</b><span>ปีประสบการณ์</span></div>
+            <div><b>24 ชม.</b><span>ตอบกลับใบเสนอราคา</span></div>
+            <div><b>One-Stop</b><span>ดูแลครบวงจร</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="heading heading--left">
+            <p class="eyebrow">เกี่ยวกับ Guru IT Solution</p>
+            <h2 class="title">โซลูชันไอทีสำหรับองค์กร SME อย่างมืออาชีพ</h2>
+          </div>
+          <p class="subtitle">ผู้ก่อตั้ง Guru IT Solution มีประสบการณ์ในสายงานไอทีกว่า 20 ปี ได้เล็งเห็นช่องว่างนี้ และก่อตั้งบริษัทเพื่อให้บริการ IT Service รายเดือน (IT Maintenance) สำหรับองค์กร SME โดยเฉพาะ</p>
+          <ul class="checks checks--plain">
+            <li>ให้บริการโดยทีมงานผู้เชี่ยวชาญเฉพาะด้าน (Specialist Team)</li>
+            <li>ครอบคลุมงาน IT ทุกมิติ: Network, Server, Switch, Cloud, Firewall, Wi-Fi, Cyber Security และ CCTV</li>
+            <li>วางแผนเชิงป้องกัน (Preventive Maintenance) ลดโอกาสเกิดปัญหาในอนาคต</li>
+            <li>มีทีมงานสำรอง ไม่เกิดปัญหาขาดช่วงเหมือนพนักงานประจำ</li>
+            <li>ทีมงานมี Certificate รับรองมาตรฐานในสายงานต่างๆ</li>
+          </ul>
+          <blockquote class="quote">เพราะเราเข้าใจว่า “ความเสถียรของระบบไอที” คือพื้นฐานของความสำเร็จทางธุรกิจ</blockquote>
+          <div class="btn-row"><a class="btn btn--primary" href="#contact">คุยกับผู้เชี่ยวชาญ</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Cloud -->
+    <section class="section section--dark" id="cloud">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="container" style="position:relative">
+        <div class="heading">
+          <p class="eyebrow">ระบบคลาวด์</p>
+          <h2 class="title">บริการ Cloud Solution</h2>
+          <p class="subtitle">ยกระดับการทำงานและปกป้องข้อมูลขององค์กร ด้วยระบบคลาวด์ที่ปลอดภัยและมีประสิทธิภาพ</p>
+        </div>
+        <ul class="grid-4">
+          <li class="glass"><span class="icon-tile"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Cloud Security</h3><p>ปกป้องข้อมูลองค์กรด้วยระบบป้องกันไวรัสและภัยคุกคามบนคลาวด์ ที่อัปเดตแบบเรียลไทม์</p></li>
+          <li class="glass"><span class="icon-tile"><svg class="icon"><use href="#i-mail"/></svg></span><h3>Google Workspace</h3><p>ระบบอีเมลและเครื่องมือทำงานร่วมกันระดับองค์กร (Gmail Workspace)</p></li>
+          <li class="glass"><span class="icon-tile"><svg class="icon"><use href="#i-cloud"/></svg></span><h3>Cloud Server</h3><p>เซิร์ฟเวอร์เสมือนบนคลาวด์ ประสิทธิภาพสูง ยืดหยุ่น ปรับขนาดได้ตามความต้องการ</p></li>
+          <li class="glass"><span class="icon-tile"><svg class="icon"><use href="#i-db"/></svg></span><h3>Cloud Backup</h3><p>ระบบสำรองข้อมูลบนคลาวด์ ปลอดภัยขั้นสุด ป้องกันข้อมูลสูญหายจากเหตุไม่คาดฝัน</p></li>
+        </ul>
+        <div class="center"><a class="btn btn--light" href="#contact">ปรึกษาเรื่อง Cloud</a></div>
+      </div>
+    </section>
+
+    <!-- 8. เช่าอุปกรณ์ -->
+    <section class="section" id="rental">
+      <div class="container">
+        <div class="heading">
+          <p class="eyebrow">บริการให้เช่าอุปกรณ์</p>
+          <h2 class="title">บริการให้เช่า IT Equipments</h2>
+          <p class="subtitle">ลดต้นทุนการซื้อขาด ด้วยอุปกรณ์เครือข่ายและเซิร์ฟเวอร์ระดับ Enterprise แบบรายเดือนและรายปี</p>
+        </div>
+        <div class="banner">
+          <img src="../public/images/image1.jpg" alt="" />
+          <div class="banner__body">
+            <span class="badge badge--accent">พร้อมติดตั้งใช้งาน</span>
+            <h3>อุปกรณ์ระดับ Enterprise</h3>
+            <p>อุปกรณ์เครือข่ายและเซิร์ฟเวอร์สเปคสูง พร้อมติดตั้งเพื่อขับเคลื่อนธุรกิจคุณได้ทันที</p>
+            <div class="btn-row"><a class="btn btn--light" href="#contact">สอบถามราคาเช่า</a></div>
+          </div>
+        </div>
+        <ul class="grid-4 tight">
+          <li class="card rent"><svg class="icon"><use href="#i-server"/></svg><small>เช่า</small><h3>Server, UPS Server</h3><p>เซิร์ฟเวอร์ประสิทธิภาพสูง พร้อมระบบเครื่องสำรองไฟ (UPS) ระดับองค์กร</p></li>
+          <li class="card rent"><svg class="icon"><use href="#i-firewall"/></svg><small>เช่า</small><h3>Firewall, Router</h3><p>อุปกรณ์รักษาความปลอดภัยทางไซเบอร์และเราเตอร์สำหรับจัดการเครือข่าย</p></li>
+          <li class="card rent"><svg class="icon"><use href="#i-switch"/></svg><small>เช่า</small><h3>Switch Cisco L3, POE</h3><p>สวิตช์จัดการเครือข่ายความเร็วสูง รองรับการจ่ายไฟผ่านสายแลน (POE)</p></li>
+          <li class="card rent"><svg class="icon"><use href="#i-camera"/></svg><small>เช่า</small><h3>IP Camera CCTV</h3><p>ระบบกล้องวงจรปิดความละเอียดสูง พร้อมระบบบันทึกและดูผ่านออนไลน์</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. แพ็กเกจ -->
+    <section class="section section--gray" id="packages">
+      <div class="container">
+        <div class="heading">
+          <p class="eyebrow">IT Maintenance Monthly</p>
+          <h2 class="title">แพ็กเกจดูแลระบบไอทีรายเดือน</h2>
+          <p class="subtitle">บริการดูแลระบบไอทีรายเดือนแบบครบวงจร พร้อมดูแลองค์กรของคุณ</p>
+        </div>
+        <p class="discount"><span>ทำสัญญารายปี ลดทันที 10%</span></p>
+        <ul class="plans">
+          <li class="plan"><h3>SMALL BUSINESS</h3><p class="price">ประเมินราคาตามสเกลองค์กร</p>
+            <ul><li>สำหรับคอมพิวเตอร์ ไม่เกิน 10 เครื่อง</li><li>ทีมช่างออนไซต์ 1 ครั้ง/เดือน</li><li>ทีมงานรีโมทแก้ปัญหา 9:00 - 18:00</li><li>ช่างเข้าหน้างานฉุกเฉิน 1 ครั้ง</li><li>มีคอมพิวเตอร์สำรองใช้ชั่วคราว</li><li>รีพอร์ตสรุปงานรายเดือน</li></ul>
+            <a class="btn btn--outline btn--block" href="#contact">ขอใบเสนอราคา</a></li>
+          <li class="plan plan--featured"><span class="badge badge--accent">ยอดนิยม</span><h3>BUSINESS STANDARD</h3><p class="price">ประเมินราคาตามสเกลองค์กร</p>
+            <ul><li>สำหรับคอมพิวเตอร์ 20-30 เครื่อง</li><li>ทีมช่างออนไซต์ 1 ครั้ง/เดือน</li><li>ทีมงานรีโมทแก้ปัญหา 9:00 - 18:00</li><li>ช่างเข้าหน้างานฉุกเฉิน 2 ครั้ง</li><li>มีคอมพิวเตอร์สำรองใช้ชั่วคราว</li><li>รีพอร์ตสรุปงานรายเดือน</li></ul>
+            <a class="btn btn--light btn--block" href="#contact">ขอใบเสนอราคา</a></li>
+          <li class="plan"><span class="badge badge--soft">แนะนำ</span><h3>BUSINESS PRO</h3><p class="price">ประเมินราคาตามสเกลองค์กร</p>
+            <ul><li>สำหรับคอมพิวเตอร์ 40-50 เครื่อง</li><li>ทีมช่างออนไซต์ 2 ครั้ง/เดือน</li><li>ทีมงานรีโมทแก้ปัญหา 9:00 - 18:00</li><li>ช่างเข้าหน้างานฉุกเฉิน 2 ครั้ง</li><li>มีคอมพิวเตอร์สำรองใช้ชั่วคราว</li><li>รีพอร์ตสรุปงานรายเดือน</li></ul>
+            <a class="btn btn--outline btn--block" href="#contact">ขอใบเสนอราคา</a></li>
+          <li class="plan"><h3>BUSINESS ENTERPRISE</h3><p class="price">ติดต่อประเมินราคา</p>
+            <ul><li>สำหรับคอมพิวเตอร์ 80-100 เครื่อง</li><li>ทีมช่างออนไซต์ (ตามตกลง)</li><li>ทีมงานรีโมทแก้ปัญหา 9:00 - 18:00</li><li>ช่างเข้าหน้างานฉุกเฉิน (ไม่จำกัด)</li><li>คอมพิวเตอร์และอุปกรณ์สำรองครบชุด</li><li>รีพอร์ตและประเมินระบบรายเดือน</li></ul>
+            <a class="btn btn--outline btn--block" href="#contact">ขอใบเสนอราคา</a></li>
+        </ul>
+        <p class="note">ทีมงานจะติดต่อกลับและส่งใบเสนอราคาให้คุณภายใน 24 ชั่วโมง</p>
+      </div>
+    </section>
+
+    <!-- 10. ติดต่อ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="heading">
+          <p class="eyebrow">ติดต่อเรา</p>
+          <h2 class="title">พร้อมดูแลระบบไอทีของคุณ</h2>
+          <p class="subtitle">สอบถามข้อมูล ปรึกษาปัญหาไอที หรือสนใจสมัครแพ็กเกจ ทีมผู้เชี่ยวชาญของเราพร้อมให้บริการ</p>
+        </div>
+        <ul class="channels">
+          <li><a class="channel" href="tel:021147328"><span class="circle"><svg class="icon"><use href="#i-phone"/></svg></span><small>โทรหาเรา</small><b>02 114 7328</b></a></li>
+          <li><a class="channel" href="mailto:support@guru-itsolution.com"><span class="circle"><svg class="icon"><use href="#i-mail"/></svg></span><small>อีเมล</small><b>support@guru-itsolution.com</b></a></li>
+          <li><a class="channel" href="https://line.me/ti/p/@guruitsupport" target="_blank" rel="noopener"><span class="circle"><svg class="icon"><use href="#i-chat"/></svg></span><small>LINE Official</small><b>@guruitsupport</b></a></li>
+        </ul>
+        <p class="address">206/120 หมู่บ้าน เมโทรพาร์ค สาทร-กัลปพฤกษ์ แขวงบางหว้า เขตภาษีเจริญ กรุงเทพฯ 10160</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img src="../public/images/logo.png" alt="Guru IT Solution" width="364" height="138" />
+        <p>บริการไอทีแบบครบวงจรสำหรับองค์กร SME ดูแลด้วยทีมผู้เชี่ยวชาญประสบการณ์กว่า 20 ปี</p>
+      </div>
+      <details open><summary>บริการ</summary><ul><li><a href="#services">ระบบเครือข่าย</a></li><li><a href="#services">ซ่อม/อัปเกรดฮาร์ดแวร์</a></li><li><a href="#services">ซอฟต์แวร์และฐานข้อมูล</a></li><li><a href="#services">IoT และ CCTV</a></li></ul></details>
+      <details open><summary>Cloud &amp; เช่าอุปกรณ์</summary><ul><li><a href="#cloud">Cloud Solution</a></li><li><a href="#rental">เช่า Server / UPS</a></li><li><a href="#rental">เช่า Firewall / Switch</a></li><li><a href="#rental">เช่ากล้อง CCTV</a></li></ul></details>
+      <details open><summary>บริษัท</summary><ul><li><a href="#about">เกี่ยวกับเรา</a></li><li><a href="#packages">แพ็กเกจรายเดือน</a></li><li><a href="#packages">ขอใบเสนอราคา</a></li><li><a href="#contact">ติดต่อเรา</a></li></ul></details>
+      <div class="footer__contact">
+        <h4>ติดต่อ</h4>
+        <ul><li><a href="tel:021147328">02 114 7328</a></li><li><a href="mailto:support@guru-itsolution.com">support@guru-itsolution.com</a></li><li>206/120 หมู่บ้าน เมโทรพาร์ค สาทร-กัลปพฤกษ์ แขวงบางหว้า เขตภาษีเจริญ กรุงเทพฯ 10160</li></ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© 2026 Guru IT Solution Co., Ltd. All rights reserved.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/GuruITSolution" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon"><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/guruitsupport" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a>
+          <a href="https://line.me/ti/p/@guruitsupport" target="_blank" rel="noopener" aria-label="LINE"><svg class="icon"><use href="#i-chat"/></svg></a>
+          <a href="#top" aria-label="กลับขึ้นด้านบน"><svg class="icon"><use href="#i-up"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // เมนูมือถือ
+    const toggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("mobileMenu");
+    toggle.addEventListener("click", () => {
+      const open = menu.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open);
+      toggle.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu");
+    });
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle.click(); });
+
+    // Hero carousel
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = [...document.querySelectorAll(".hero__dots button")];
+    let cur = 0;
+    const show = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle("is-active", i === cur); s.setAttribute("aria-hidden", i !== cur); });
+      dots.forEach((d, i) => d.setAttribute("aria-current", i === cur));
+    };
+    dots.forEach((d, i) => d.addEventListener("click", () => show(i)));
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => show(cur + 1), 6000);
+
+    // บริการ — แท็บ
+    const services = [
+      { tab: "เครือข่าย", title: "ระบบเครือข่ายอินเทอร์เน็ต", img: "image1.jpg", desc: "แก้ไขปัญหา Network, Config Router, NAT, ตั้งค่า Access Lists และบริหารจัดการระบบ Wi-Fi ภายในองค์กร",
+        list: ["ออกแบบและติดตั้งระบบ LAN/WAN และ Wi-Fi ภายในองค์กร", "ตั้งค่า Router, Firewall, VPN และระบบป้องกันภัยคุกคาม", "ตรวจสอบและแก้ไขปัญหาสัญญาณอินเทอร์เน็ตคอขวด (Bottleneck)"] },
+      { tab: "ฮาร์ดแวร์", title: "อัปเกรดและซ่อมฮาร์ดแวร์", img: "image2.jpg", desc: "วิเคราะห์อาการเสีย อัปเกรดสเปคเครื่อง จอมอนิเตอร์ และระบบระบายความร้อนให้ทำงานได้เต็มประสิทธิภาพ",
+        list: ["ซ่อมบำรุงและอัปเกรดอะไหล่ (RAM, SSD, VGA) เพื่อเพิ่มประสิทธิภาพ", "ทำความสะอาดระบบระบายความร้อน เปลี่ยนซิลิโคน CPU/GPU", "กู้คืนข้อมูล (Data Recovery) จากฮาร์ดดิสก์ที่เสียหาย"] },
+      { tab: "ซอฟต์แวร์", title: "ซอฟต์แวร์และฐานข้อมูล", img: "image3.jpg", desc: "แก้ไขปัญหา Web Application, ดูแลระบบเซิร์ฟเวอร์, บริหารจัดการฐานข้อมูล และเชื่อมต่อ API ต่างๆ",
+        list: ["รับพัฒนาและแก้ไขบั๊ก Web Application ทุกรูปแบบ", "ดูแลและบำรุงรักษาระบบฐานข้อมูลให้มีความเสถียรและปลอดภัยสูงสุด", "ติดตั้งโปรแกรมองค์กร ลิขสิทธิ์ซอฟต์แวร์ และแอนตี้ไวรัส"] },
+      { tab: "IoT & CCTV", title: "ระบบ IoT และอุปกรณ์เฉพาะทาง", img: "image4.jpg", desc: "ซัพพอร์ตระบบ Hardware เฉพาะทาง เช่น เครื่องอ่าน NFC, กล้องวงจรปิด (CCTV) และระบบ Smart Office",
+        list: ["ติดตั้งและวางระบบกล้องวงจรปิด (CCTV) ภายในองค์กร", "ซัพพอร์ตอุปกรณ์เฉพาะทาง เช่น เครื่องสแกนลายนิ้วมือ และ NFC", "วางระบบและแก้ไขปัญหาอุปกรณ์ Smart Office และ IoT"] },
+    ];
+    const tabs = document.getElementById("tabs");
+    const renderTab = (i) => {
+      const s = services[i];
+      [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
+      document.getElementById("panelImg").src = "../public/images/" + s.img;
+      document.getElementById("panelImg").alt = s.title;
+      document.getElementById("panelTitle").textContent = s.title;
+      document.getElementById("panelDesc").textContent = s.desc;
+      const ul = document.getElementById("panelList");
+      ul.replaceChildren(...s.list.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+    };
+    services.forEach((s, i) => {
+      const b = Object.assign(document.createElement("button"), { className: "tab", textContent: s.tab, type: "button" });
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", () => renderTab(i));
+      tabs.append(b);
+    });
+    renderTab(0);
+
+    // Pain points — ปุ่มเลื่อน
+    const track = document.getElementById("track");
+    document.querySelectorAll(".arrow").forEach((a) =>
+      a.addEventListener("click", () => track.scrollBy({ left: a.dataset.dir * track.clientWidth * 0.8, behavior: "smooth" }))
+    );
+  </script>
+</body>
+</html>

@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "sync:banner": "node scripts/sync-banner.mjs",
+    "prebuild": "node scripts/sync-banner.mjs || echo skip",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

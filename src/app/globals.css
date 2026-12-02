@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ===== Design tokens (ดูสรุปเต็มใน design/style.css) ===== */
+@theme {
+  --font-sans: var(--font-prompt), "Prompt", system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: #0b0d12;        /* ตัวอักษรหลัก / ปุ่ม primary */
+  --color-ink-soft: #4a5160;   /* ตัวอักษรรอง */
+  --color-line: #e3e6ec;       /* เส้นขอบ */
+  --color-surface: #f4f5f8;    /* พื้นการ์ด/section เทาอ่อน */
+  --color-brand: #1665d8;      /* น้ำเงินจากโลโก้ */
+  --color-brand-dark: #0d4aa6;
+  --color-accent: #f0442c;     /* ส้มแดงจากโลโก้ (ใช้น้อยๆ) */
+  --color-night: #0a1224;      /* section เข้ม */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-card: 1.75rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* ease-out แบบแรง — ใช้กับ UI ทั้งหมด (override ค่า default ของ Tailwind) */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* สำหรับของที่เคลื่อนบนจอ */
+  --ease-out-soft: var(--ease-out);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);   /* ชะลอท้ายยาว นุ่มกว่า ease-out — ใช้กับ reveal ตอนเลื่อน */
+
+  /* ===== Animations ===== */
+  --animate-fade-up: fade-up 0.8s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-progress: progress linear both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+/* เมื่อระบบเลื่อนแบบมีแรงเฉื่อย (SmoothScroll) ทำงาน ให้มันคุมเอง ไม่ให้ชนกับ smooth ของเบราว์เซอร์ */
+html.smooth-scroll {
+  scroll-behavior: auto !important;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Skeleton (โครงกระดูก) — พื้นกระพริบระหว่างรอโหลด ===== */
+.skeleton {
+  background-color: #e9ecf1;
+  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.7) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.skeleton-dark {
+  background-color: #111c33;
+  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.07) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ===== Scroll reveal — ซ่อนเฉพาะเมื่อ JS ทำงาน (คลาส .js ใส่ใน <head>) =====
+   ใช้ animation (ไม่ใช่ transition) เพื่อไม่ชนกับ hover effect ของการ์ด
+   data-reveal="" | "left" | "right" | "zoom"   ดีเลย์: style="--d: 120ms" */
+.js [data-reveal] {
+  --reveal-from: translateY(32px);
+  opacity: 0;
+  will-change: transform, opacity; /* ยกขึ้นเลเยอร์ GPU ล่วงหน้า กันเฟรมแรกสะดุด */
+}
+.js [data-reveal].is-visible { will-change: auto; }
+.js [data-reveal="left"] { --reveal-from: translateX(-40px); }
+.js [data-reveal="right"] { --reveal-from: translateX(40px); }
+.js [data-reveal="zoom"] { --reveal-from: scale(0.94); }
+.js [data-reveal="fade"] { --reveal-from: translateY(10px); }
+.js [data-reveal].is-visible {
+  animation: reveal 1s var(--ease-reveal) var(--d, 0ms) both;
+}
+@keyframes reveal {
+  from { opacity: 0; transform: var(--reveal-from); }
+  to { opacity: 1; transform: none; }
+}
+
+/* แบบ Samsung: แบนเนอร์/รูปใหญ่ค่อยๆ ขยายขึ้นมา (ใช้ transform + opacity ล้วน → วิ่งบน GPU ไม่ต้อง repaint
+   ต่างจาก clip-path เดิมที่สะดุดบนรูปใหญ่) — ลำดับ: รูปก่อน → ข้อความ (--d ~700ms) → การ์ดไล่ทีละใบ */
+.js [data-reveal="clip"] { --reveal-from: translateY(44px) scale(0.955); }
+.js [data-reveal="clip"].is-visible { animation-duration: 1.35s; }
+
+/* มือถือ: ระยะเคลื่อนสั้นลง เร็วขึ้น ไม่ให้รู้สึกช้า */
+@media (max-width: 767px) {
+  .js [data-reveal],
+  .js [data-reveal="left"],
+  .js [data-reveal="right"] { --reveal-from: translateY(18px); }
+  .js [data-reveal].is-visible { animation-duration: 0.9s; }
+  .js [data-reveal="clip"] { --reveal-from: translateY(28px) scale(0.97); }
+}
+
+/* พื้นหลังลอย (Cloud) + ป้ายส่วนลดขยับเรียกความสนใจ (Packages) */
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, 30px) scale(1.08); }
+}
+@keyframes wiggle {
+  0%, 86%, 100% { transform: rotate(0); }
+  89% { transform: rotate(-4deg) scale(1.04); }
+  92% { transform: rotate(4deg) scale(1.04); }
+  95% { transform: rotate(-2deg); }
+}
+
+/* Hero: ข้อความไล่ขึ้นทีละบรรทัดเมื่อสไลด์ active */
+.hero-in > * {
+  animation: fade-up 0.9s var(--ease-out-soft) both;
+}
+.hero-in > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-in > *:nth-child(3) { animation-delay: 0.24s; }
+.hero-in > *:nth-child(4) { animation-delay: 0.36s; }
+
+.line-ping { animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* ผู้ใช้ตั้ง "ลดการเคลื่อนไหว" ในระบบ: ตัดการขยับ/ซูม/วนซ้ำ แต่ยังคงจางเข้า-ออกนุ่มๆ ไว้ */
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal][data-reveal] { transform: none; }
+  .js [data-reveal][data-reveal].is-visible { animation: reveal-fade 0.7s ease-out var(--d, 0ms) both; }
+  .hero-in > * { animation-name: fade-in; }
+  .skeleton, .skeleton-dark, .line-ping, [class*="animate-["], .animate-ping { animation: none; }
 }
