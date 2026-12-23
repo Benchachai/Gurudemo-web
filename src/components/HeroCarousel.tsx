@@ -9,19 +9,12 @@ import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon } from "./icons";
 const { images, intervalMs } = hero;
 const count = images.length;
 
-/** สุ่มรูปถัดไป โดยไม่ซ้ำกับรูปปัจจุบัน */
-function randomOther(current: number) {
-  let n = current;
-  while (n === current) n = Math.floor(Math.random() * count);
-  return n;
-}
-
 /**
- * Hero: ข้อความคงที่ · รูปพื้นหลังสุ่มสลับทุก 3 วินาทีแบบเฟดไขว้ (crossfade) + ซูมช้าๆ
- * ปุ่มลูกศร/จุด = เลือกรูปเอง · ปุ่มหยุด = หยุดสุ่มอัตโนมัติ · ปัดซ้าย/ขวาบนมือถือ
+ * Hero: ข้อความคงที่ · รูปพื้นหลังสลับวนตามลำดับทุก 3 วินาทีแบบเฟดไขว้ (crossfade) + ซูมช้าๆ
+ * ปุ่มลูกศร/จุด = เลือกรูปเอง · ปุ่มหยุด = หยุดเลื่อนอัตโนมัติ · ปัดซ้าย/ขวาบนมือถือ
  */
 export default function HeroCarousel() {
-  const [index, setIndex] = useState(0); // เริ่มที่รูปแรกเสมอ (กัน hydration mismatch) แล้วค่อยสุ่ม
+  const [index, setIndex] = useState(0); // เริ่มที่รูปแรกเสมอ
   const [playing, setPlaying] = useState(true);
   const touchX = useRef<number | null>(null);
 
@@ -33,7 +26,7 @@ export default function HeroCarousel() {
   // ตั้งเวลาใหม่ทุกครั้งที่รูปเปลี่ยน (กดเลือกเองแล้วนับ 3 วินาทีใหม่)
   useEffect(() => {
     if (!playing) return;
-    const id = setTimeout(() => setIndex((i) => randomOther(i)), intervalMs);
+    const id = setTimeout(() => setIndex((i) => (i + 1) % count), intervalMs);
     return () => clearTimeout(id);
   }, [playing, index]);
 
@@ -66,7 +59,6 @@ export default function HeroCarousel() {
               priority
               quality={90}
               sizes="100vw"
-              style={{ objectPosition: img.position }}
               className={`object-cover transition-transform duration-[4500ms] ease-out ${active ? "scale-[1.04]" : "scale-100"}`}
             />
           </div>
@@ -77,9 +69,6 @@ export default function HeroCarousel() {
       {/* ข้อความคงที่ */}
       <div className="relative z-20 mx-auto flex h-full max-w-[1440px] items-end px-4 pb-28 pt-24 md:px-8 md:pb-32 lg:px-12">
         <div className="hero-in max-w-xl text-white">
-          <p className="mb-4 inline-block rounded-full border border-white/30 px-3 py-1 text-xs font-medium tracking-wide text-sky-200 backdrop-blur-sm md:text-sm">
-            {hero.eyebrow}
-          </p>
           <h1 className="whitespace-pre-line text-4xl font-bold leading-[1.15] md:text-6xl">{hero.title}</h1>
           {/* จอกว้าง: ไม่ตัดบรรทัด (ยื่นเกิน max-w-xl ของกล่องได้) · มือถือ/แท็บเล็ต: ตัดบรรทัดตามปกติเพื่อไม่ให้ล้นจอ */}
           <p className="mt-5 text-base text-slate-200 md:text-lg lg:w-max lg:whitespace-nowrap lg:text-xl">{hero.subtitle}</p>

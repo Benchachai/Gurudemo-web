@@ -23,9 +23,9 @@ export default function ServiceShowcase() {
           data-reveal="clip"
           className="skeleton-dark group relative mt-12 flex min-h-[440px] overflow-hidden rounded-[var(--radius-card)] md:min-h-[540px]"
         >
-          {/* รูปและชื่อภาพดึงจากโฟลเดอร์ Google Drive ด้วย `npm run sync:banner` (รันอัตโนมัติก่อน build) */}
+          {/* รูปดึงจากโฟลเดอร์ Google Drive ด้วย `npm run sync:banner` (รันอัตโนมัติก่อน build) · ไม่โชว์ชื่อไฟล์บนรูป */}
           <Slideshow
-            images={bannerImages}
+            images={bannerImages.map(({ src }) => ({ src }))}
             start={0}
             intervalMs={4000}
             sizes="(min-width: 1440px) 1344px, 100vw"

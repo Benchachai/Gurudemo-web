@@ -1,3 +1,4 @@
+import heroImages from "./hero.generated.json";
 // เนื้อหาทั้งหมดของหน้าแรก (ดึงมาจากเว็บเดิม guru-itsolution.com)
 // แก้ข้อความที่ไฟล์นี้ไฟล์เดียว
 
@@ -27,23 +28,16 @@ export const nav = [
   { label: "ติดต่อเรา", href: "#contact" },
 ];
 
-/** Hero: ข้อความคงที่ + รูปพื้นหลังสุ่มสลับทุก 3 วินาที (ใช้รูปที่มีอยู่ในเว็บ) */
+/** Hero: ข้อความคงที่ + รูปพื้นหลังสลับวนตามลำดับทุก 3 วินาที */
 export const hero = {
-  eyebrow: "บริการซัพพอร์ตไอทีอันดับ 1",
   title: "บริการไอที\nแบบครบวงจร",
   subtitle: "ลดต้นทุนค่าใช้จ่ายจ้างไอทีประจำ ด้วยทีมผู้เชี่ยวชาญ One-Stop IT Service",
   primary: { label: "ขอใบเสนอราคา", href: "#packages" },
   secondary: { label: "ดูบริการทั้งหมด", href: "#services" },
   intervalMs: 3000,
-  // รูปทีมงานจริงจาก Google Drive ของบริษัท (public/banner/) — ใช้ร่วมกับแบนเนอร์ในส่วนบริการด้วย
+  // รูปมาจากโฟลเดอร์ Banner ใน Google Drive (npm run sync:banner)
   // alt = "" เพราะเป็นพื้นหลังตกแต่ง (ข้อความอยู่ใน h1) · TODO: ยืนยันสิทธิ์ใช้รูปที่เห็นใบหน้าบุคคล
-  images: [
-    { src: "/banner/team-3.jpg", position: "55% 45%", caption: "ติดตั้งและตั้งค่าโน้ตบุ๊กให้องค์กร" }, // ทีมงานติดตั้งโน้ตบุ๊กในห้องประชุม (2048px)
-    { src: "/banner/team-1.jpg", position: "50% 40%", caption: "ส่งมอบคอมพิวเตอร์ Dell ให้หน่วยงานลูกค้า" }, // ส่งมอบเครื่อง Dell ให้หน่วยงานลูกค้า (2016px)
-    { src: "/banner/team-4.jpg", position: "40% 30%", caption: "เดินสาย LAN เข้าตู้ Rack" }, // ช่างเดินสาย LAN เข้าตู้ Rack (2048px)
-    { src: "/banner/team-2.jpg", position: "70% 40%", caption: "ตั้งค่าระบบเครือข่ายหน้างาน" }, // ช่างตั้งค่าระบบที่คอมพิวเตอร์ข้างสาย LAN (1568px)
-    { src: "/banner/team-5.jpg", position: "50% 45%", caption: "อบรม Microsoft 365 for Business" }, // อบรม Microsoft 365 for Business (1280px)
-  ],
+  images: heroImages,
 };
 
 export const services = [
